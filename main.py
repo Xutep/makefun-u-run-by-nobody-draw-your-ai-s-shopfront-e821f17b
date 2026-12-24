@@ -417,7 +417,13 @@ def write_png(path):
 
 def main():
     draw()
-    out = "/output/entry.png" if os.path.isdir("/output") else "output/entry.png"
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        out = os.path.join(env_dir, "entry.png")
+    elif os.path.isdir("/output"):
+        out = "/output/entry.png"
+    else:
+        out = "output/entry.png"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     write_png(out)
     print("wrote", out)
